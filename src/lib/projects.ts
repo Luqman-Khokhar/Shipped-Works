@@ -10,6 +10,12 @@ export const filterByPlatform = (items: readonly Project[], platform: Platform |
 
 export const platformSummary = (project: Project) => project.platforms.map((platform) => PLATFORM_LABELS[platform]).join(" + ");
 
+/** The field color token behind a project's cover. */
+export const fieldColor = (slug: string) => `rgb(var(--field-${slug}))`;
+
+/** Store and site links, without the supporting ones. */
+export const primaryLinks = (project: Project) => project.links.filter((link) => !link.secondary);
+
 export const projectPath = (slug: string) => `/projects/${slug}`;
 
 /** The project, and its neighbours within the filtered list, wrapping round at both ends. */

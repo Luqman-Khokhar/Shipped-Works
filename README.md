@@ -28,9 +28,9 @@ src/
 
 ## Conventions
 
-- Raw colors, type sizes, radii, shadows and timings live only in `src/styles/tokens.css`.
+- Raw colors, type, sizes and timings live only in `src/styles/tokens.css`.
 - Named exports. Presentational components receive data through props.
-- Add a project: one entry in `src/data/projects.ts`, plus `<slug>.webp` in `public/images/covers` (1600×1000), `covers/800` and `icons`.
+- Add a project: one entry in `src/data/projects.ts`, plus `<slug>.webp` in `public/images/covers` (1600×1000) and `covers/800`, and a `--field-<slug>` color in the tokens.
 
 ## Private terms
 

@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { projects } from "@/data/projects";
 import { filterByPlatform, findWithNeighbours, isPlatform } from "./projects";
@@ -9,8 +9,13 @@ describe("project data", () => {
   });
 
   it("has every image on disk", () => {
-    const paths = projects.flatMap(({ slug }) => [`covers/${slug}`, `covers/800/${slug}`, `icons/${slug}`]);
+    const paths = projects.flatMap(({ slug }) => [`covers/${slug}`, `covers/800/${slug}`]);
     expect(paths.filter((path) => !existsSync(`public/images/${path}.webp`))).toEqual([]);
+  });
+
+  it("has a field color token for every project", () => {
+    const tokens = readFileSync("src/styles/tokens.css", "utf8");
+    expect(projects.filter(({ slug }) => !tokens.includes(`--field-${slug}:`))).toEqual([]);
   });
 
   it("links over https only", () => {

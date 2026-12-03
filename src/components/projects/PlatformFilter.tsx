@@ -1,6 +1,6 @@
-import { cn } from "@/lib/cn";
-import { PLATFORM_LABELS } from "@/lib/projects";
-import { PLATFORMS, type Platform } from "@/types/project";
+import { TextButton } from "@/components/ui/TextButton";
+import { filterByPlatform, PLATFORM_LABELS } from "@/lib/projects";
+import { PLATFORMS, type Platform, type Project } from "@/types/project";
 
 const OPTIONS: readonly { value: Platform | null; label: string }[] = [
   { value: null, label: "All" },
@@ -8,30 +8,19 @@ const OPTIONS: readonly { value: Platform | null; label: string }[] = [
 ];
 
 type PlatformFilterProps = {
+  projects: readonly Project[];
   selected: Platform | null;
   onSelect: (platform: Platform | null) => void;
 };
 
-export function PlatformFilter({ selected, onSelect }: PlatformFilterProps) {
+export function PlatformFilter({ projects, selected, onSelect }: PlatformFilterProps) {
   return (
-    <div role="group" aria-label="Filter by platform" className="inline-flex gap-1 rounded-pill border border-line bg-surface p-1">
-      {OPTIONS.map(({ value, label }) => {
-        const active = value === selected;
-        return (
-          <button
-            key={label}
-            type="button"
-            aria-pressed={active}
-            onClick={() => onSelect(value)}
-            className={cn(
-              "min-h-control rounded-pill px-5 text-small font-semibold transition duration-fast ease-out active:scale-press",
-              active ? "bg-ink text-surface" : "text-ink-muted hover:bg-surface-muted hover:text-ink",
-            )}
-          >
-            {label}
-          </button>
-        );
-      })}
+    <div role="group" aria-label="Filter by platform" className="flex gap-6 md:gap-7">
+      {OPTIONS.map(({ value, label }) => (
+        <TextButton key={label} pressed={value === selected} onClick={() => onSelect(value)}>
+          {label} <span className="font-mono text-count text-ink-muted">{filterByPlatform(projects, value).length}</span>
+        </TextButton>
+      ))}
     </div>
   );
 }
