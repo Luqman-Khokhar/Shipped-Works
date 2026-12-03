@@ -1,0 +1,3 @@
+# Pages carry noindex; crawling stays allowed so that directive can be read.
+User-agent: *
+Allow: /

@@ -1,0 +1,64 @@
+/*
+ * Design tokens: the only place raw values live.
+ * Colors are HSL channels so Tailwind can apply opacity.
+ */
+:root {
+  --color-canvas: 40 23% 97%;
+  --color-surface: 0 0% 100%;
+  --color-surface-muted: 40 16% 93%;
+  --color-ink: 215 28% 11%;
+  --color-ink-muted: 215 12% 37%;
+  --color-line: 40 12% 86%;
+  --color-line-strong: 215 8% 52%;
+  --color-accent: 164 72% 25%;
+  --color-accent-strong: 164 76% 18%;
+  --color-accent-soft: 160 40% 92%;
+  --color-on-accent: 0 0% 100%;
+
+  --font-sans: "General Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-label: 0.75rem;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-heading: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-title: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-display: clamp(2.5rem, 1.5rem + 4.4vw, 5rem);
+
+  --space-gutter: clamp(1rem, 4vw, 2.5rem);
+  --space-section: clamp(3rem, 7vw, 6rem);
+
+  --size-page: 76rem;
+  --size-prose: 42rem;
+  --size-control: 2.75rem;
+
+  --radius-card: 1rem;
+  --radius-media: 0.75rem;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px hsl(var(--color-ink) / 0.05);
+  --shadow-raised: 0 18px 40px -20px hsl(var(--color-ink) / 0.28);
+
+  --leading-label: 1.5;
+  --leading-small: 1.55;
+  --leading-body: 1.65;
+  --leading-lead: 1.6;
+  --leading-heading: 1.25;
+  --leading-title: 1.1;
+  --leading-display: 1.02;
+
+  --tracking-label: 0.1em;
+  --tracking-heading: -0.01em;
+  --tracking-title: -0.025em;
+  --tracking-display: -0.035em;
+
+  --ratio-cover: 16 / 10;
+
+  --scale-press: 0.97;
+  --lift-card: -0.25rem;
+
+  --duration-fast: 150ms;
+  --duration-base: 280ms;
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+}
