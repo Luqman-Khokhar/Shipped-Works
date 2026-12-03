@@ -17,18 +17,22 @@
   h1,
   h2,
   h3 {
-    @apply font-semibold;
     text-wrap: balance;
   }
 
   :focus-visible {
-    @apply outline outline-2 outline-offset-4 outline-accent;
+    @apply outline outline-2 outline-offset-4 outline-ink;
   }
 }
 
 @layer components {
-  .eyebrow {
-    @apply font-mono text-label font-medium uppercase tracking-label text-accent;
+  .meta {
+    @apply font-mono text-meta text-ink-muted;
+  }
+
+  /* An inline text link, underlined quietly until pointed at. */
+  .text-link {
+    @apply inline-flex min-h-control items-center gap-1.5 text-small font-medium underline decoration-underline decoration-1 underline-offset-link transition-colors duration-fast hover:decoration-ink;
   }
 }
 

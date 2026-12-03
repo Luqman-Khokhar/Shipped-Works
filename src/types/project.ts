@@ -5,6 +5,8 @@ export type Platform = (typeof PLATFORMS)[number];
 export type ProjectLink = {
   label: string;
   href: string;
+  /** Shown on the project page only, not in the catalogue. */
+  secondary?: boolean;
 };
 
 export type CaseStudy = {
@@ -18,6 +20,8 @@ export type Project = {
   slug: string;
   title: string;
   category: string;
+  /** One line for the catalogue. */
+  summary: string;
   platforms: readonly Platform[];
   description: string;
   features: readonly string[];

@@ -8,9 +8,9 @@ const PARTS: readonly { key: keyof CaseStudy; label: string }[] = [
 
 export function CaseStudySummary({ caseStudy }: { caseStudy: CaseStudy }) {
   return (
-    <dl className="grid gap-5">
+    <dl>
       {PARTS.map(({ key, label }) => (
-        <div key={key}>
+        <div key={key} className="grid gap-x-6 gap-y-1 border-b border-line py-4 first:pt-0 sm:grid-cols-[var(--size-term)_minmax(0,1fr)]">
           <dt className="font-semibold">{label}</dt>
           <dd className="text-ink-muted">{caseStudy[key]}</dd>
         </div>

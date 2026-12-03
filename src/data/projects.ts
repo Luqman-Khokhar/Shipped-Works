@@ -1,14 +1,15 @@
 import type { Project } from "@/types/project";
 
-const googlePlay = (id: string) => ({ label: "Open on Google Play", href: `https://play.google.com/store/apps/details?id=${id}&hl=en` });
-const appStore = (path: string) => ({ label: "Open on App Store", href: `https://apps.apple.com/us/app/${path}` });
-const liveSite = (href: string) => ({ label: "Visit live site", href });
-const companySite = (href: string) => ({ label: "Company site", href });
+const googlePlay = (id: string) => ({ label: "Google Play", href: `https://play.google.com/store/apps/details?id=${id}&hl=en` });
+const appStore = (path: string) => ({ label: "App Store", href: `https://apps.apple.com/us/app/${path}` });
+const liveSite = (href: string) => ({ label: "Live site", href });
+const companySite = (href: string) => ({ label: "Company site", href, secondary: true });
 
 /** Display order is array order. */
 export const projects: readonly Project[] = [
   {
     slug: "saleem",
+    summary: "Mosque and prayer location finder",
     title: "Saleem Mosque Finder",
     category: "Mosque & Prayer Location Finder",
     platforms: ["mobile"],
@@ -25,6 +26,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "nexgen",
+    summary: "Vehicle tracking company website",
     title: "NexGen Tracker",
     category: "Vehicle Tracking Company Website",
     platforms: ["web"],
@@ -32,7 +34,7 @@ export const projects: readonly Project[] = [
     features: ["Service information: live location, zone alerts, route replay and over-speed alerts", "How-it-works walkthrough and FAQ", "Sign-in link to the separate tracking web app", "Contact form, phone and WhatsApp"],
     tech: ["Astro.js", "Three.js", "Tailwind CSS"],
     coverAlt: "NexGen Tracker homepage: a headline about a GPS tracker for your car or bike, with a tracking web app and phone app preview",
-    links: [liveSite("https://nexgentracker.com/"), { label: "Tracking portal", href: "https://app.nexgentracker.com/" }],
+    links: [liveSite("https://nexgentracker.com/"), { label: "Tracking portal", href: "https://app.nexgentracker.com/", secondary: true }],
     caseStudy: {
       problem: "Car and bike owners want to know where their vehicle is, and to be alerted when it leaves a zone or crosses a speed limit.",
       solution: "A company website that explains the tracking service and how it is fitted, with a sign-in to the separate web app where customers track their vehicles.",
@@ -41,6 +43,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "tfc",
+    summary: "Academy website and certificate platform",
     title: "TFC Academy",
     category: "Academy Website & Certificate Platform",
     platforms: ["web"],
@@ -53,6 +56,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "chirpbyte",
+    summary: "Customer support and engagement app",
     title: "Chirpbyte",
     category: "Customer Support & Engagement App",
     platforms: ["mobile"],
@@ -64,6 +68,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "skip2beat",
+    summary: "Social fitness and workout tracking",
     title: "Skip2Beat",
     category: "Social Fitness & Workout Tracking App",
     platforms: ["mobile"],
@@ -75,6 +80,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "kroolo",
+    summary: "Team collaboration app",
     title: "Kroolo",
     category: "Management & Team Collaboration App",
     platforms: ["mobile"],
@@ -86,6 +92,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "health",
+    summary: "Health motivation app",
     title: "Health In Mobile",
     category: "Health & Fitness Motivation App",
     platforms: ["mobile"],
@@ -97,6 +104,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "alsalaam",
+    summary: "Tour and event booking",
     title: "AlSalaam Tourism",
     category: "Tour & Event Booking Platform",
     platforms: ["web", "mobile"],
@@ -108,6 +116,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "primax",
+    summary: "Role-based data management, login required",
     title: "Primax Portal",
     category: "Role-Based Data Management Platform",
     platforms: ["web"],
@@ -120,6 +129,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "acelive",
+    summary: "Live streaming and chat",
     title: "Ace Live",
     category: "Live Streaming & Interactive Chat",
     platforms: ["web", "mobile"],

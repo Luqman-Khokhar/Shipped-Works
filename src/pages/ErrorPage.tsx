@@ -1,4 +1,3 @@
-import { buttonClass } from "@/components/ui/buttonClass";
 import { Message } from "@/components/ui/Message";
 
 export function ErrorPage() {
@@ -7,7 +6,7 @@ export function ErrorPage() {
       title="This page failed to load"
       text="Something went wrong while showing it. Reloading usually fixes it."
       action={
-        <button type="button" onClick={() => window.location.reload()} className={buttonClass()}>
+        <button type="button" onClick={() => window.location.reload()} className="text-link">
           Reload page
         </button>
       }
